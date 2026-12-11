@@ -5,11 +5,8 @@ import { gardenAnimationLayers, gardenAsset, gardenCloudLayers, gardenSkyAsset }
 import { gardenGrid } from '../data/garden-layout'
 import { speciesCatalog } from '../data/species'
 import { useGarden } from '../composables/useGarden'
-import RobinSprite from './RobinSprite.vue'
-import GreatTitSprite from './GreatTitSprite.vue'
-import BlackbirdSprite from './BlackbirdSprite.vue'
-import SparrowSprite from './SparrowSprite.vue'
-import ChaffinchSprite from './ChaffinchSprite.vue'
+import { birdSprites, birdSpriteScale } from '../data/bird-sprites'
+import BirdSpritesheet from './BirdSpritesheet.vue'
 
 const { preferences } = useGarden()
 const layersReady = ref(false)
@@ -63,6 +60,26 @@ function cloudStyle(cloud: GardenCloudLayer): Record<string, string> {
   }
 }
 
+/** Snaps a length in art pixels to the sprite grid, half an art pixel. */
+const toSpriteGrid = (value: number) => Math.round(value * birdSpriteScale) / birdSpriteScale
+
+/**
+ * Places a bird so that its feet stand on its scene position, with every
+ * sprite pixel on the half-pixel grid of the garden.
+ */
+function birdStyle(species: (typeof speciesCatalog)[number]): Record<string, string> {
+  const sprite = birdSprites[species.id]
+  const width = sprite.frameWidth / birdSpriteScale, height = sprite.frameHeight / birdSpriteScale
+  const feetX = sprite.mirrored ? 1 - sprite.feet.x : sprite.feet.x
+  return {
+    left: percentX(toSpriteGrid(species.position.x * gardenGrid.width - feetX * width)),
+    top: percentY(toSpriteGrid(species.position.y * gardenGrid.height - height)),
+    width: percentX(width),
+    '--bird-shadow-x': `${feetX * 100}%`,
+    '--bird-shadow-width': `${sprite.feet.width * 140}%`,
+  }
+}
+
 onMounted(() => {
   mounted = true
   reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -98,14 +115,15 @@ onUnmounted(() => {
         v-if="preferences.species[species.id].enabled"
         class="garden-bird"
         :class="`bird-${species.id}`"
-        :style="{ left: `${species.position.x * 100}%`, top: `${species.position.y * 100}%` }"
+        :style="birdStyle(species)"
         aria-hidden="true"
       >
-        <RobinSprite v-if="species.id === 'rouge-gorge'" animated />
-        <GreatTitSprite v-else-if="species.id === 'mesange-charbonniere'" animated />
-        <BlackbirdSprite v-else-if="species.id === 'merle-noir'" animated />
-        <SparrowSprite v-else-if="species.id === 'moineau-domestique'" animated />
-        <ChaffinchSprite v-else-if="species.id === 'pinson-des-arbres'" animated />
+        <BirdSpritesheet
+          :src="birdSprites[species.id].url"
+          :aspect-ratio="`${birdSprites[species.id].frameWidth} / ${birdSprites[species.id].frameHeight}`"
+          :mirrored="birdSprites[species.id].mirrored"
+          animated
+        />
       </span>
     </template>
     </div>

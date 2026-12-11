@@ -128,8 +128,21 @@ Préserver les pixels nets, sans flou ni lissage des sprites.
 - **Nuages** : ils dérivent lentement, d’un pixel entier du décor à la fois.
   Le feuillage garde l’animation des calques d’origine.
 
-`npm run assets:check` vérifie ces règles. Les sprites d’oiseaux ne les
-respectent pas encore.
+### Règles chiffrées des oiseaux
+
+- **Grille** : un pixel de sprite vaut un demi-pixel du décor, pour tous les
+  oiseaux ; chaque oiseau est placé sur cette grille.
+- **Taille** : proportionnelle à l’espèce réelle, environ 1,35 pixel du décor
+  par centimètre : 19 à 20 pixels pour les petits passereaux, 30 pour le merle.
+- **Palette** : celle du décor, plus 16 couleurs d’oiseaux au plus dans
+  `tools/bird-source/palette.hex`, soit 64 couleurs pour toute la scène.
+- **Couleurs caractéristiques** : chaque espèce reste reconnaissable à ses
+  couleurs et à leur disposition (gorge orange du rouge-gorge, tête noire et
+  joue blanche de la mésange…). Valider chaque espèce sur une planche avant
+  de l’intégrer.
+- **Transparence** : tout ou rien, comme le décor.
+
+`npm run assets:check` vérifie les règles du décor et des oiseaux.
 
 Les animations évoquent des événements naturels espacés : un frémissement de
 feuillage, un petit mouvement de tête. Éviter un saut régulier de tous les oiseaux

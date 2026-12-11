@@ -23,9 +23,9 @@ run or `npm run test:watch` during development. No test files currently exist;
 `npm test` exits unsuccessfully until tests are added. No coverage threshold,
 formatter, or linter is configured.
 
-`npm run assets:check` verifies the original garden scene against its
-pixel-art rules (grid size, shared palette, binary transparency). It does not
-cover the bird sprites yet. Run it after changing garden images.
+`npm run assets:check` verifies the original garden scene and its bird sprites
+against their pixel-art rules (grid size, shared palette, binary transparency).
+Run it after changing garden or bird images.
 Browser validation of audio and accessibility remains to be performed; report
 only checks actually completed.
 

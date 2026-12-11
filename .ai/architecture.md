@@ -61,7 +61,10 @@ des images sont dans `tools/garden-source/README.md` ; seuls les exports de
 `src/assets/images/garden/` sont importés par Vite.
 
 `BirdSpritesheet` anime les oiseaux présents dans la scène ; les vignettes
-restent au repos. Désactiver une espèce retire son sprite et libère sa minuterie.
+restent au repos. `GardenScene` pose chaque oiseau par ses pattes sur sa
+position de `src/data/species.ts`, alignée sur la grille des sprites ; tailles,
+pattes et retournement sont générés dans `src/data/bird-sprites.ts` depuis
+`tools/bird-source/README.md`. Désactiver une espèce retire son sprite et libère sa minuterie.
 Un volume nul conserve l’oiseau visible. Les animations respectent
 `prefers-reduced-motion` et s’arrêtent dans un onglet masqué, sans déclencher
 de pause audio. Les chants et les mouvements sont indépendants.
