@@ -47,10 +47,15 @@ sont centralisées dans [les crédits](../src/data/credits.ts).
 
 ## Scène et animations
 
-`GardenScene` affiche un ciel fixe et trois calques animés, stockés à la
-résolution native du décor et agrandis sans lissage. L’image fixe du jardin
-reste visible jusqu’au décodage de toutes les images, ou si leur chargement
-échoue. Les calques ne sont pas chargés tant que la page est masquée ou que
+`GardenScene` superpose un ciel fixe, des nuages qui dérivent, le décor fixe
+et des zones de feuillage qui se balancent, toutes stockées à la résolution
+native du décor et agrandies sans lissage. Les nuages avancent d’un pixel du
+décor à la fois en CSS et reviennent par la gauche après être sortis à droite.
+Chaque zone `GardenSway` joue une courte rafale après une pause aléatoire,
+indépendamment des autres, comme les poses des oiseaux (`useSpacedAnimation`).
+Les rectangles, vitesses et zones sont générés dans `src/data/garden-layout.ts`.
+L’image fixe du jardin reste visible jusqu’au décodage de toutes les images,
+ou si leur chargement échoue. Les calques ne sont pas chargés tant que la page est masquée ou que
 la réduction des animations est demandée ; ils peuvent être chargés ensuite
 lorsque ces conditions changent. Les sources et la procédure de reconstruction
 des images sont dans `tools/garden-source/README.md` ; seuls les exports de

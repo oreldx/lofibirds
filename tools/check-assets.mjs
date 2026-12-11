@@ -1,22 +1,21 @@
 // Checks the pixel-art rules of the original garden scene: native grid size,
 // shared palette and binary transparency. The bird sprites do not follow these
 // rules yet and are not checked.
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { decodePng, parseHexPalette } from './lib/png.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const GRID = { width: 558, height: 314 }
 const MAX_COLORS = 48
-const ATLAS_COLUMNS = 4
+const SWAY_POSES = 5
+const folder = 'src/assets/images/garden/'
 
-const assets = [
-  { file: 'src/assets/images/garden/still.png', columns: 1, opaque: true },
-  { file: 'src/assets/images/garden/sky.png', columns: 1, opaque: true },
-  { file: 'src/assets/images/garden/clouds.png', columns: ATLAS_COLUMNS },
-  { file: 'src/assets/images/garden/background.png', columns: ATLAS_COLUMNS },
-  { file: 'src/assets/images/garden/foreground.png', columns: ATLAS_COLUMNS },
-]
+// Full-scene images match the grid; clouds and sway strips are cut from it.
+const fullScene = { 'still.png': { opaque: true }, 'sky.png': { opaque: true }, 'scenery.png': {} }
+const files = (await readdir(`${root}${folder}`)).filter((file) => file.endsWith('.png')).sort()
+const missing = Object.keys(fullScene).filter((file) => !files.includes(file))
+const assets = files.map((file) => ({ file: `${folder}${file}`, ...fullScene[file], full: file in fullScene, sway: file.startsWith('sway-') }))
 
 const palette = parseHexPalette(await readFile(`${root}tools/garden-source/palette.hex`, 'utf8'))
 const allowed = new Set(palette.map(([r, g, b]) => (r << 16) | (g << 8) | b))
@@ -43,10 +42,13 @@ for (const asset of assets) {
     report(asset.file, [error.message])
     continue
   }
-  const width = GRID.width * asset.columns, height = GRID.height * asset.columns
-  if (image.width !== width || image.height !== height) {
-    problems.push(`${image.width} × ${image.height}, expected ${width} × ${height}`)
+  if (asset.full && (image.width !== GRID.width || image.height !== GRID.height)) {
+    problems.push(`${image.width} × ${image.height}, expected ${GRID.width} × ${GRID.height}`)
   }
+  if (!asset.full && (image.width > GRID.width * (asset.sway ? SWAY_POSES : 2) || image.height > GRID.height)) {
+    problems.push(`${image.width} × ${image.height} is larger than the scene allows`)
+  }
+  if (asset.sway && image.width % SWAY_POSES) problems.push(`width is not a multiple of ${SWAY_POSES} poses`)
   let partial = 0, transparent = 0
   const foreign = new Set()
   const used = new Set()
@@ -66,6 +68,8 @@ for (const asset of assets) {
   }
   report(asset.file, problems, `${image.width} × ${image.height}, ${used.size} colors`)
 }
+
+for (const file of missing) report(`${folder}${file}`, ['missing'])
 
 if (failures) {
   console.log(`\n${failures} file(s) break the garden pixel-art rules.`)

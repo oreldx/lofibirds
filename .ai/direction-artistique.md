@@ -123,8 +123,12 @@ Préserver les pixels nets, sans flou ni lissage des sprites.
   même rare comme les roses ou les iris, garde au moins une couleur.
 - **Transparence** : tout ou rien. Pas de bord adouci, de halo ni de fondu
   par opacité dans les calques.
-- **Image fixe** : identique à la première pose animée, pour qu’aucun saut ne
-  soit visible au chargement ni avec la réduction des animations.
+- **Image fixe** : identique à la pose de repos, pour qu’aucun saut ne soit
+  visible au chargement ni avec la réduction des animations.
+- **Mouvement** : par pixels entiers du décor, sans rotation, étirement ni
+  fondu. Les nuages dérivent lentement ; le feuillage se balance par rafales
+  espacées, zone par zone. Le rocher, le tronc, la clôture, le muret, la haie
+  et les perchoirs des oiseaux restent immobiles.
 
 `npm run assets:check` vérifie ces règles. Les sprites d’oiseaux ne les
 respectent pas encore.

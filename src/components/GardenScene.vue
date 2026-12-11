@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import { gardenAnimationLayers, gardenAsset, gardenSkyAsset } from '../data/resources'
+import type { GardenCloudLayer } from '../data/resources'
+import { gardenAsset, gardenCloudLayers, gardenSceneryAsset, gardenSkyAsset, gardenSwayLayers } from '../data/resources'
+import { gardenGrid } from '../data/garden-layout'
 import { speciesCatalog } from '../data/species'
 import { useGarden } from '../composables/useGarden'
 import RobinSprite from './RobinSprite.vue'
@@ -8,6 +10,7 @@ import GreatTitSprite from './GreatTitSprite.vue'
 import BlackbirdSprite from './BlackbirdSprite.vue'
 import SparrowSprite from './SparrowSprite.vue'
 import ChaffinchSprite from './ChaffinchSprite.vue'
+import GardenSway from './GardenSway.vue'
 
 const { preferences } = useGarden()
 const layersReady = ref(false)
@@ -21,7 +24,7 @@ async function loadLayers(): Promise<void> {
   loadStarted = true
   try {
     // Switch the complete scene only after every image has decoded successfully.
-    await Promise.all([gardenSkyAsset, ...gardenAnimationLayers].map(async (asset) => {
+    await Promise.all([gardenSkyAsset, gardenSceneryAsset, ...gardenCloudLayers, ...gardenSwayLayers].map(async (asset) => {
       const image = new Image()
       image.src = asset.url
       await image.decode()
@@ -35,6 +38,30 @@ async function loadLayers(): Promise<void> {
 function updateMotionState(): void {
   pageHidden.value = document.hidden
   if (!pageHidden.value && reducedMotion && !reducedMotion.matches) void loadLayers()
+}
+
+const percentX = (value: number) => `${value / gardenGrid.width * 100}%`
+const percentY = (value: number) => `${value / gardenGrid.height * 100}%`
+
+/**
+ * Each cloud crosses from fully left of the scene to fully right of it, one
+ * art pixel per step. The negative delay starts the loop at its rest position.
+ */
+function cloudStyle(cloud: GardenCloudLayer): Record<string, string> {
+  const travel = gardenGrid.width + cloud.width
+  return {
+    backgroundImage: `url(${cloud.url})`,
+    left: percentX(cloud.x),
+    top: percentY(cloud.y),
+    width: percentX(cloud.width),
+    height: percentY(cloud.height),
+    '--cloud-from': percentX(-cloud.width),
+    '--cloud-to': percentX(gardenGrid.width),
+    '--cloud-steps': String(travel),
+    '--cloud-duration': `${travel / cloud.speed}s`,
+    // Half a step of margin keeps rounding from starting one pixel early.
+    '--cloud-delay': `${-(cloud.x + cloud.width + 0.5) / cloud.speed}s`,
+  }
 }
 
 onMounted(() => {
@@ -57,14 +84,9 @@ onUnmounted(() => {
     <div class="garden-surface">
     <img class="garden-background" :src="layersReady ? gardenSkyAsset.url : gardenAsset.url" alt="" width="558" height="314" fetchpriority="high" />
     <template v-if="layersReady">
-      <span
-        v-for="layer in gardenAnimationLayers"
-        :key="layer.id"
-        class="garden-layer"
-        :class="`garden-layer-${layer.id}`"
-        :style="{ backgroundImage: `url(${layer.url})`, '--garden-loop-duration': `${layer.durationSeconds}s` }"
-        aria-hidden="true"
-      />
+      <span v-for="cloud in gardenCloudLayers" :key="cloud.url" class="garden-cloud" :style="cloudStyle(cloud)" aria-hidden="true" />
+      <span class="garden-scenery" :style="{ backgroundImage: `url(${gardenSceneryAsset.url})` }" aria-hidden="true" />
+      <GardenSway v-for="zone in gardenSwayLayers" :key="zone.id" :zone="zone" />
     </template>
     <template v-for="species in speciesCatalog" :key="species.id">
       <span
@@ -86,44 +108,34 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.garden-layer {
+.garden-cloud,
+.garden-scenery {
   position: absolute;
-  inset: 0;
   pointer-events: none;
-  background-size: 400% 400%;
-  background-position: 0% 0%;
+  background-size: 100% 100%;
   background-repeat: no-repeat;
   image-rendering: pixelated;
-  animation: garden-layer-frames var(--garden-loop-duration) steps(1, end) infinite;
 }
 
-.garden-scene-paused .garden-layer {
+.garden-scenery {
+  inset: 0;
+}
+
+.garden-cloud {
+  animation: garden-cloud-drift var(--cloud-duration) steps(var(--cloud-steps), end) var(--cloud-delay) infinite;
+}
+
+.garden-scene-paused .garden-cloud {
   animation-play-state: paused;
 }
 
-/* The atlas contains 16 full-scene frames, in row-major order on a 4 × 4 grid. */
-@keyframes garden-layer-frames {
-  0% { background-position: 0% 0%; }
-  6.25% { background-position: 33.333333% 0%; }
-  12.5% { background-position: 66.666667% 0%; }
-  18.75% { background-position: 100% 0%; }
-  25% { background-position: 0% 33.333333%; }
-  31.25% { background-position: 33.333333% 33.333333%; }
-  37.5% { background-position: 66.666667% 33.333333%; }
-  43.75% { background-position: 100% 33.333333%; }
-  50% { background-position: 0% 66.666667%; }
-  56.25% { background-position: 33.333333% 66.666667%; }
-  62.5% { background-position: 66.666667% 66.666667%; }
-  68.75% { background-position: 100% 66.666667%; }
-  75% { background-position: 0% 100%; }
-  81.25% { background-position: 33.333333% 100%; }
-  87.5% { background-position: 66.666667% 100%; }
-  93.75% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
+@keyframes garden-cloud-drift {
+  from { left: var(--cloud-from); }
+  to { left: var(--cloud-to); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .garden-layer {
+  .garden-cloud {
     animation: none;
   }
 }
