@@ -113,6 +113,22 @@ barrière et lumière douce. Conserver une échelle de pixel cohérente entre le
 décor et les sprites, des silhouettes identifiables et une perspective commune.
 Préserver les pixels nets, sans flou ni lissage des sprites.
 
+### Règles chiffrées du décor
+
+- **Grille** : 558 × 314 pixels réels, environ 16:9. L’image fixe, le ciel et
+  chaque pose des calques ont exactement cette taille ; l’affichage les agrandit
+  sans lissage.
+- **Palette** : 48 couleurs au plus, communes à toutes les images du décor,
+  dans `tools/garden-source/palette.hex`. Chaque famille de teinte visible,
+  même rare comme les roses ou les iris, garde au moins une couleur.
+- **Transparence** : tout ou rien. Pas de bord adouci, de halo ni de fondu
+  par opacité dans les calques.
+- **Image fixe** : identique à la première pose animée, pour qu’aucun saut ne
+  soit visible au chargement ni avec la réduction des animations.
+
+`npm run assets:check` vérifie ces règles. Les sprites d’oiseaux ne les
+respectent pas encore.
+
 Les animations évoquent des événements naturels espacés : un frémissement de
 feuillage, un petit mouvement de tête. Éviter un saut régulier de tous les oiseaux
 ou une synchronisation artificielle avec chaque chant.

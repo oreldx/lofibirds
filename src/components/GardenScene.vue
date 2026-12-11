@@ -55,7 +55,7 @@ onUnmounted(() => {
 <template>
   <figure class="garden-scene" :class="{ 'garden-scene-paused': pageHidden }" role="img" aria-label="Un jardin européen au matin de printemps, avec un grand arbre, des fleurs, un muret et une barrière. Choisissez les oiseaux présents dans l’onglet Espèces du panneau de réglages.">
     <div class="garden-surface">
-    <img class="garden-background" :src="layersReady ? gardenSkyAsset.url : gardenAsset.url" alt="" width="1672" height="941" fetchpriority="high" />
+    <img class="garden-background" :src="layersReady ? gardenSkyAsset.url : gardenAsset.url" alt="" width="558" height="314" fetchpriority="high" />
     <template v-if="layersReady">
       <span
         v-for="layer in gardenAnimationLayers"

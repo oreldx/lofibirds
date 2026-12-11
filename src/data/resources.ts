@@ -1,9 +1,10 @@
 import type { CreditedAsset } from '../types'
-import gardenUrl from '../assets/images/garden.png'
-import gardenSkyUrl from '../assets/images/garden-calques/01-ciel.png'
-import cloudsUrl from '../assets/images/garden-calques/02-nuages-spritesheet.png'
-import backgroundUrl from '../assets/images/garden-calques/03-arriere-plan-spritesheet.png'
-import foregroundUrl from '../assets/images/garden-calques/04-premier-plan-spritesheet.png'
+// Exports at the native 558 × 314 art grid; see tools/garden-source/README.md.
+import gardenUrl from '../assets/images/garden/still.png'
+import gardenSkyUrl from '../assets/images/garden/sky.png'
+import cloudsUrl from '../assets/images/garden/clouds.png'
+import backgroundUrl from '../assets/images/garden/background.png'
+import foregroundUrl from '../assets/images/garden/foreground.png'
 import { gardenCredit } from './credits'
 
 export const gardenAsset: CreditedAsset = { url: gardenUrl, credit: gardenCredit }

@@ -53,8 +53,8 @@ input {
 
 .garden-scroll-content {
   position: relative;
-  width: max(100%, calc(100vh * 1672 / 941));
-  width: max(100%, calc(100dvh * 1672 / 941));
+  width: max(100%, calc(100vh * 558 / 314));
+  width: max(100%, calc(100dvh * 558 / 314));
   height: 100%;
   overflow: hidden;
 }
@@ -106,7 +106,7 @@ input {
   position: absolute;
   inset: 50% 0 auto;
   z-index: 0;
-  aspect-ratio: 1672 / 941;
+  aspect-ratio: 558 / 314;
   margin: 0;
   overflow: hidden;
   background: var(--sage);
