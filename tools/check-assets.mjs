@@ -8,14 +8,19 @@ import { decodePng, parseHexPalette } from './lib/png.mjs'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const GRID = { width: 558, height: 314 }
 const MAX_COLORS = 48
-const SWAY_POSES = 5
+const ATLAS_COLUMNS = 4
 const folder = 'src/assets/images/garden/'
 
-// Full-scene images match the grid; clouds and sway strips are cut from it.
-const fullScene = { 'still.png': { opaque: true }, 'sky.png': { opaque: true }, 'scenery.png': {} }
+// Full-scene images match the grid, or a 4 × 4 atlas of it; clouds are cut from it.
+const fullScene = {
+  'still.png': { opaque: true, columns: 1 },
+  'sky.png': { opaque: true, columns: 1 },
+  'background.png': { columns: ATLAS_COLUMNS },
+  'foreground.png': { columns: ATLAS_COLUMNS },
+}
 const files = (await readdir(`${root}${folder}`)).filter((file) => file.endsWith('.png')).sort()
 const missing = Object.keys(fullScene).filter((file) => !files.includes(file))
-const assets = files.map((file) => ({ file: `${folder}${file}`, ...fullScene[file], full: file in fullScene, sway: file.startsWith('sway-') }))
+const assets = files.map((file) => ({ file: `${folder}${file}`, ...fullScene[file], full: file in fullScene }))
 
 const palette = parseHexPalette(await readFile(`${root}tools/garden-source/palette.hex`, 'utf8'))
 const allowed = new Set(palette.map(([r, g, b]) => (r << 16) | (g << 8) | b))
@@ -42,13 +47,14 @@ for (const asset of assets) {
     report(asset.file, [error.message])
     continue
   }
-  if (asset.full && (image.width !== GRID.width || image.height !== GRID.height)) {
-    problems.push(`${image.width} × ${image.height}, expected ${GRID.width} × ${GRID.height}`)
+  const width = GRID.width * (asset.columns ?? 1), height = GRID.height * (asset.columns ?? 1)
+  if (asset.full && (image.width !== width || image.height !== height)) {
+    problems.push(`${image.width} × ${image.height}, expected ${width} × ${height}`)
   }
-  if (!asset.full && (image.width > GRID.width * (asset.sway ? SWAY_POSES : 2) || image.height > GRID.height)) {
+  // A cloud cut by the right edge is completed by symmetry, so up to twice the scene width.
+  if (!asset.full && (image.width > GRID.width * 2 || image.height > GRID.height)) {
     problems.push(`${image.width} × ${image.height} is larger than the scene allows`)
   }
-  if (asset.sway && image.width % SWAY_POSES) problems.push(`width is not a multiple of ${SWAY_POSES} poses`)
   let partial = 0, transparent = 0
   const foreign = new Set()
   const used = new Set()

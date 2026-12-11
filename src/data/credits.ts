@@ -14,11 +14,12 @@ export const gardenCredit: AssetCredit = {
   license: 'Utilisation autorisée dans Lofibirds — sans licence publique',
   licenseUrl: null,
   modifications: [
-    'Pixelisation avec une taille de pixel de 3, sans lissage, selon la méthode Canvas de Pixel Art Village',
+    'Animation du feuillage par transformations des calques originaux',
+    'Pixelisation des frames avec une taille de pixel de 3, sans lissage, selon la méthode Canvas de Pixel Art Village',
+    '16 frames par calque de feuillage, assemblées en spritesheets 4 × 4',
     'Remise sur la grille native de 558 × 314 pixels, palette commune de 48 couleurs et transparence tout ou rien',
     'Nuages découpés dans le calque d’origine et animés par une dérive d’un pixel à la fois',
-    'Balancement du feuillage par décalages de pixels entiers dans des zones locales',
-    'Superposition sur un ciel fixe ; image fixe recomposée depuis la pose de repos et affichée pendant le chargement',
+    'Superposition sur un ciel fixe ; image fixe recomposée depuis la première pose et affichée pendant le chargement',
   ],
 }
 

@@ -8,13 +8,6 @@ import cloud5Url from '../assets/images/garden/cloud-5.png'
 import cloud6Url from '../assets/images/garden/cloud-6.png'
 import cloud7Url from '../assets/images/garden/cloud-7.png'
 import cloud8Url from '../assets/images/garden/cloud-8.png'
-import canopyUrl from '../assets/images/garden/sway-canopy.png'
-import cypressesUrl from '../assets/images/garden/sway-cypresses.png'
-import roundTreeUrl from '../assets/images/garden/sway-roundTree.png'
-import rightShrubUrl from '../assets/images/garden/sway-rightShrub.png'
-import leftFernsUrl from '../assets/images/garden/sway-leftFerns.png'
-import irisesUrl from '../assets/images/garden/sway-irises.png'
-import rightFernsUrl from '../assets/images/garden/sway-rightFerns.png'
 
 export const gardenGrid = { width: 558, height: 314 } as const
 
@@ -30,13 +23,3 @@ export const gardenClouds = [
   { url: cloud8Url, x: 500, y: 52, width: 116, height: 20, speed: 0.325 },
 ] as const
 
-/** Foliage zones; their strip holds 5 poses, from full left to full right. */
-export const gardenSwayZones = [
-  { id: 'canopy', url: canopyUrl, x: 100, y: 0, width: 232, height: 110, poses: 5 },
-  { id: 'cypresses', url: cypressesUrl, x: 172, y: 98, width: 62, height: 70, poses: 5 },
-  { id: 'roundTree', url: roundTreeUrl, x: 312, y: 116, width: 54, height: 52, poses: 5 },
-  { id: 'rightShrub', url: rightShrubUrl, x: 500, y: 86, width: 58, height: 96, poses: 5 },
-  { id: 'leftFerns', url: leftFernsUrl, x: 0, y: 222, width: 134, height: 92, poses: 5 },
-  { id: 'irises', url: irisesUrl, x: 134, y: 214, width: 44, height: 70, poses: 5 },
-  { id: 'rightFerns', url: rightFernsUrl, x: 496, y: 236, width: 62, height: 78, poses: 5 },
-] as const
