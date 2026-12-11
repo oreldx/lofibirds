@@ -5,7 +5,7 @@ import { gardenAnimationLayers, gardenAsset, gardenCloudLayers, gardenSkyAsset }
 import { gardenGrid } from '../data/garden-layout'
 import { speciesCatalog } from '../data/species'
 import { useGarden } from '../composables/useGarden'
-import { birdShadowColor, birdSprites, birdSpriteScale } from '../data/bird-sprites'
+import { birdSprites, birdSpriteScale } from '../data/bird-sprites'
 import { cloudRate, effectStrength, foliageRate, rainSlant } from '../scene/weather'
 import BirdSpritesheet from './BirdSpritesheet.vue'
 import GardenRain from './GardenRain.vue'
@@ -68,40 +68,21 @@ function cloudStyle(cloud: GardenCloudLayer): Record<string, string> {
   }
 }
 
-type Species = (typeof speciesCatalog)[number]
-
 /** Snaps a length in art pixels to the sprite grid, half an art pixel. */
 const toSpriteGrid = (value: number) => Math.round(value * birdSpriteScale) / birdSpriteScale
 
-/** Frame of a bird in art pixels, on the sprite grid: its feet stand on its scene position. */
-function birdFrame(species: Species) {
+/**
+ * Places a bird so that its feet stand on its scene position, with every
+ * sprite pixel on the half-pixel grid of the garden.
+ */
+function birdStyle(species: (typeof speciesCatalog)[number]): Record<string, string> {
   const sprite = birdSprites[species.id]
   const width = sprite.frameWidth / birdSpriteScale, height = sprite.frameHeight / birdSpriteScale
   const feetX = sprite.mirrored ? 1 - sprite.feet.x : sprite.feet.x
-  const left = toSpriteGrid(species.position.x * gardenGrid.width - feetX * width)
-  const top = toSpriteGrid(species.position.y * gardenGrid.height - height)
-  return { sprite, feetX, left, top, width, height }
-}
-
-/** Places a bird with every sprite pixel on the half-pixel grid of the garden. */
-function birdStyle(species: Species): Record<string, string> {
-  const { left, top, width } = birdFrame(species)
-  return { left: percentX(left), top: percentY(top), width: percentX(width) }
-}
-
-/**
- * An opaque palette shadow behind the feet, on the art grid: one art pixel
- * high, one wider than the feet on each side.
- */
-function shadowStyle(species: Species): Record<string, string> {
-  const { sprite, feetX, left, top, width, height } = birdFrame(species)
-  const shadowWidth = Math.round(sprite.feet.width * width) + 2
   return {
-    left: percentX(Math.round(left + feetX * width - shadowWidth / 2)),
-    top: percentY(Math.ceil(top + height) - 1),
-    width: percentX(shadowWidth),
-    height: percentY(1),
-    background: birdShadowColor,
+    left: percentX(toSpriteGrid(species.position.x * gardenGrid.width - feetX * width)),
+    top: percentY(toSpriteGrid(species.position.y * gardenGrid.height - height)),
+    width: percentX(width),
   }
 }
 
@@ -155,12 +136,6 @@ onUnmounted(() => {
     </template>
     <GardenRain :intensity="rain" :slant="rainSlant(wind)" :animated="!motionReduced" :paused="pageHidden" />
     <template v-for="species in speciesCatalog" :key="species.id">
-      <span
-        v-if="preferences.species[species.id].enabled"
-        class="garden-bird-shadow"
-        :style="shadowStyle(species)"
-        aria-hidden="true"
-      />
       <span
         v-if="preferences.species[species.id].enabled"
         class="garden-bird"

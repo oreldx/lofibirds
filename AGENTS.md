@@ -25,7 +25,7 @@ is configured.
 
 `npm run assets:check` verifies the original garden scene and its bird sprites
 against their pixel-art rules (grid size, shared palette, binary transparency),
-and the colours drawn at run time (rain, bird shadows).
+and the colours drawn at run time (the rain).
 Run it after changing garden or bird images.
 Browser validation of audio and accessibility remains to be performed; report
 only checks actually completed.

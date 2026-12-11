@@ -75,8 +75,8 @@ la scène, d’après leurs réglages, que l’écoute soit lancée ou non. Le v
 change la vitesse des animations CSS du feuillage et des nuages sans les
 recréer ; `GardenRain` dessine la pluie sur un canvas à la résolution du décor,
 agrandi sans lissage, et s’arrête dans un onglet masqué. Les courbes et la
-simulation sont dans `src/scene/` ; les couleurs de la pluie et de l’ombre des
-oiseaux sont générées avec les positions des nuages et les tailles des sprites.
+simulation sont dans `src/scene/` ; les couleurs de la pluie sont générées
+avec les positions des nuages.
 
 Les dimensions, poses et durées sont définies dans les composants, les styles
 et `src/data/resources.ts`. Préserver la netteté du pixel art sans interpolation.

@@ -35,8 +35,6 @@ const POOR_MATCH = 0.05
 // A new colour must cover at least this share of the bird's pixels.
 const MIN_SHARE = 0.01
 const MIN_DISTANCE = 0.03
-// Garden palette colour of the opaque contact shadow under each bird's feet.
-const SHADOW_COLOR = '412a13'
 // Bird length, beak to tail in the first pose, in garden art pixels. Mirrored
 // birds face left in the scene.
 // About 1.35 art pixels per centimetre of real bird: 14–15 cm passerines, 25 cm blackbird.
@@ -219,9 +217,6 @@ if (newPalette) {
 }
 
 const palette = [...gardenPalette, ...birdPalette]
-if (!gardenPalette.some((rgb) => rgb.map((c) => c.toString(16).padStart(2, '0')).join('') === SHADOW_COLOR)) {
-  throw new Error(`Shadow colour #${SHADOW_COLOR} is not in the garden palette`)
-}
 const labs = palette.map((rgb) => toOklab(...rgb))
 const colors = [[0, 0, 0, 0], ...palette.map((rgb) => [...rgb, 255])]
 await mkdir(output, { recursive: true })
@@ -249,9 +244,6 @@ ${reduced.map((bird) => `import ${variable(bird.id)}Url from '../assets/images/b
 
 /** Sprite pixels per garden art pixel. */
 export const birdSpriteScale = ${SCALE}
-
-/** Garden palette colour of the contact shadow under the feet. */
-export const birdShadowColor = '#${SHADOW_COLOR}'
 
 /**
  * Sheets of ${COLUMNS * ROWS} poses on a ${COLUMNS} × ${ROWS} grid. Frame sizes are in sprite pixels; the

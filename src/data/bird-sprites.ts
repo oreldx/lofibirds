@@ -8,9 +8,6 @@ import merleNoirUrl from '../assets/images/birds/merle-noir.png'
 /** Sprite pixels per garden art pixel. */
 export const birdSpriteScale = 2
 
-/** Garden palette colour of the contact shadow under the feet. */
-export const birdShadowColor = '#412a13'
-
 /**
  * Sheets of 12 poses on a 4 × 3 grid. Frame sizes are in sprite pixels; the
  * bottom edge of a frame is where the bird stands. `feet` gives the centre and

@@ -155,8 +155,7 @@ Préserver les pixels nets, sans flou ni lissage des sprites.
   joue blanche de la mésange…). Valider chaque espèce sur une planche avant
   de l’intégrer.
 - **Transparence** : tout ou rien, comme le décor.
-- **Ombre** : un trait opaque d’un pixel du décor, d’une couleur de la palette,
-  derrière les pattes et un pixel plus large qu’elles de chaque côté.
+- **Ombre** : aucune ombre sous les oiseaux.
 
 `npm run assets:check` vérifie les règles du décor et des oiseaux.
 
