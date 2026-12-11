@@ -23,3 +23,6 @@ export const gardenClouds = [
   { url: cloud8Url, x: 500, y: 52, width: 116, height: 20, speed: 0.325 },
 ] as const
 
+/** Palette colours of the raindrops drawn over the scene. */
+export const gardenRainColors = { near: '#d8e3ee', far: '#b7dbf9' } as const
+

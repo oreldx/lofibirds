@@ -98,6 +98,13 @@ for (const asset of assets) {
   report(asset.file, problems, `${image.width} × ${image.height}, ${used.size} colors`)
 }
 
+// Colours drawn at run time (rain, bird shadows) come from the garden palette.
+for (const file of ['src/data/garden-layout.ts', 'src/data/bird-sprites.ts']) {
+  const literals = [...(await readFile(`${root}${file}`, 'utf8')).matchAll(/'#([0-9a-f]{6})'/gi)].map((match) => match[1].toLowerCase())
+  const foreign = literals.filter((color) => !gardenColors.has(parseInt(color, 16)))
+  report(file, foreign.length ? [`colors outside the garden palette: ${foreign.map((color) => `#${color}`).join(', ')}`] : [], `${literals.length} colors`)
+}
+
 for (const file of missing) report(`${folder}${file}`, ['missing'])
 if (!birdFiles.length) report(birdFolder, ['no bird sheets'])
 

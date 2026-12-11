@@ -28,6 +28,9 @@ const ATLAS_COLUMNS = 4
 // Opaque pixels this close (in art pixels) belong to the same cloud.
 const CLOUD_GAP = 6
 const CLOUD_SPEED = { min: 0.2, max: 0.45 }
+// Palette colours of the raindrops drawn over the scene: pale near drops,
+// bluer far ones, both readable on the sky and on the foliage.
+const RAIN_COLORS = { near: 'd8e3ee', far: 'b7dbf9' }
 const FRAME_COUNT = ATLAS_COLUMNS * ATLAS_COLUMNS
 const LAYERS = [
   { name: 'clouds', file: '02-nuages-spritesheet.png' },
@@ -292,6 +295,10 @@ if (newPalette) {
   await writeFile(palettePath, `${palette.map((rgb) => rgb.map((c) => c.toString(16).padStart(2, '0')).join('')).join('\n')}\n`)
 }
 const colors = [[0, 0, 0, 0], ...palette.map((rgb) => [...rgb, 255])]
+const hex = (rgb) => rgb.map((c) => c.toString(16).padStart(2, '0')).join('')
+for (const color of Object.values(RAIN_COLORS)) {
+  if (!palette.some((rgb) => hex(rgb) === color)) throw new Error(`Rain colour #${color} is not in palette.hex`)
+}
 
 const skyIndices = snap(sky, palette)
 const layerIndices = layers.map((layer) => ({ ...layer, frames: layer.frames.map((frame) => snap(frame, palette)) }))
@@ -333,6 +340,9 @@ export const gardenGrid = { width: ${GRID.width}, height: ${GRID.height} } as co
 export const gardenClouds = [
 ${clouds.map((c, n) => `  { url: cloud${n + 1}Url, x: ${c.x}, y: ${c.y}, width: ${c.width}, height: ${c.height}, speed: ${cloudSpeed(c)} },`).join('\n')}
 ] as const
+
+/** Palette colours of the raindrops drawn over the scene. */
+export const gardenRainColors = { near: '#${RAIN_COLORS.near}', far: '#${RAIN_COLORS.far}' } as const
 
 `)
 console.log(`${palette.length} colors${newPalette ? ' (new palette)' : ''}; ${GRID.width} × ${GRID.height} art pixels; ${clouds.length} clouds`)

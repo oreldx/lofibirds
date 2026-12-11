@@ -32,7 +32,7 @@ Le script ne dépend d’aucune bibliothèque d’image. Pour chaque oiseau, il 
 4. retire les pixels isolés et, pour le merle, la teinte des reflets chauds ;
 5. ramène chaque pixel à la palette de la scène et écrit une planche indexée
    à cases entières, ainsi que la taille, les pattes et le retournement de
-   chaque oiseau.
+   chaque oiseau, et la couleur de leur ombre, prise dans la palette du décor.
 
 Les longueurs, retournements et réglages sont définis en tête du script.
 `palette.hex` est réutilisée telle quelle. `--new-palette` recalcule les

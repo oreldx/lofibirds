@@ -9,6 +9,7 @@ dans le code.
 - `src/components/` : scène, réglages, lecture et fenêtre « À propos ».
 - `src/audio/` : moteur indépendant de Vue et du DOM, planificateur des chants et boucles d’ambiance.
 - `src/composables/` : état réactif partagé et commandes du jardin.
+- `src/scene/` : calculs purs de la scène (force du vent, pluie), testés sans DOM.
 - `src/storage/` : validation et accès protégés aux préférences locales.
 - `src/data/` : catalogues, positions, ressources, crédits et réglages initiaux.
 - `src/types.ts` : identifiants, réglages, états et types des crédits.
@@ -68,6 +69,14 @@ pattes et retournement sont générés dans `src/data/bird-sprites.ts` depuis
 Un volume nul conserve l’oiseau visible. Les animations respectent
 `prefers-reduced-motion` et s’arrêtent dans un onglet masqué, sans déclencher
 de pause audio. Les chants et les mouvements sont indépendants.
+
+Les ambiances marquées d’un effet dans `src/data/ambiences.ts` se voient dans
+la scène, d’après leurs réglages, que l’écoute soit lancée ou non. Le vent
+change la vitesse des animations CSS du feuillage et des nuages sans les
+recréer ; `GardenRain` dessine la pluie sur un canvas à la résolution du décor,
+agrandi sans lissage, et s’arrête dans un onglet masqué. Les courbes et la
+simulation sont dans `src/scene/` ; les couleurs de la pluie et de l’ombre des
+oiseaux sont générées avec les positions des nuages et les tailles des sprites.
 
 Les dimensions, poses et durées sont définies dans les composants, les styles
 et `src/data/resources.ts`. Préserver la netteté du pixel art sans interpolation.

@@ -8,6 +8,11 @@ const props = defineProps<{ open: boolean; isMobile: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 const panel = ref<HTMLDialogElement | null>(null)
 const activeGroup = ref<'species' | 'environment'>('species')
+// Ambiences seen in the scene come first; streams and rivers are only heard.
+const ambienceGroups = [
+  { id: 'garden', title: 'Dans le jardin', ambiences: ambienceCatalog.filter((ambience) => ambience.effect !== null) },
+  { id: 'surroundings', title: 'Aux alentours', ambiences: ambienceCatalog.filter((ambience) => ambience.effect === null) },
+]
 
 function syncPanel(): void {
   const dialog = panel.value
@@ -78,11 +83,14 @@ function navigateTabs(event: KeyboardEvent): void {
       </ul>
     </div>
     <div id="environment-panel" v-show="activeGroup === 'environment'" role="tabpanel" aria-labelledby="environment-tab" class="sound-panel">
-      <ul class="species-list" aria-label="Sons de l’environnement">
-        <li v-for="ambience in ambienceCatalog" :key="ambience.id">
-          <SpeciesControl :id="ambience.id" :name="ambience.name" :photo-url="ambience.photo.url" />
-        </li>
-      </ul>
+      <section v-for="group in ambienceGroups" :key="group.id" class="ambience-group" :aria-labelledby="`ambiences-${group.id}`">
+        <h3 :id="`ambiences-${group.id}`" class="ambience-group-title">{{ group.title }}</h3>
+        <ul class="species-list">
+          <li v-for="ambience in group.ambiences" :key="ambience.id">
+            <SpeciesControl :id="ambience.id" :name="ambience.name" :photo-url="ambience.photo.url" />
+          </li>
+        </ul>
+      </section>
     </div>
     </div>
   </dialog>

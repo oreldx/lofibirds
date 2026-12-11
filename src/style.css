@@ -126,26 +126,11 @@ input {
 }
 
 .garden-bird {
-  --bird-shadow-width: 40%;
-  --bird-shadow-height: 6%;
   position: absolute;
-  isolation: isolate;
 }
 
-/* A stepped contact shadow under the feet stays put as the poses change. */
-.garden-bird::before {
-  content: '';
+.garden-bird-shadow {
   position: absolute;
-  z-index: -1;
-  left: var(--bird-shadow-x);
-  top: 97%;
-  width: var(--bird-shadow-width);
-  height: var(--bird-shadow-height);
-  transform: translate(-50%, -50%);
-  background: rgb(40 60 50 / 28%);
-  clip-path: polygon(20% 0%, 80% 0%, 80% 25%, 100% 25%,
-      100% 75%, 80% 75%, 80% 100%, 20% 100%,
-      20% 75%, 0% 75%, 0% 25%, 20% 25%);
   pointer-events: none;
 }
 
@@ -456,6 +441,17 @@ input {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+.ambience-group+.ambience-group {
+  margin-top: 1.5rem;
+}
+
+.ambience-group-title {
+  margin: 0 0 0.75rem;
+  color: var(--stone);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .species-list>li {

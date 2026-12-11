@@ -34,7 +34,8 @@ Le script ne dépend d’aucune bibliothèque d’image. Il :
 5. assemble les 16 poses de l’arrière-plan et du premier plan en atlas 4 × 4 ;
 6. découpe chaque nuage de la première pose, en complétant par symétrie celui
    que coupe le bord droit ;
-7. écrit des PNG indexés, ainsi que le module des positions et vitesses des nuages.
+7. écrit des PNG indexés, ainsi que le module des positions et vitesses des
+   nuages et des couleurs de la pluie, choisies dans la palette.
 
 L’écart de regroupement et les vitesses des nuages sont définis en tête du
 script, en pixels du décor.
