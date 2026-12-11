@@ -53,8 +53,8 @@ input {
 
 .garden-scroll-content {
   position: relative;
-  width: max(100%, calc(100vh * 1672 / 941));
-  width: max(100%, calc(100dvh * 1672 / 941));
+  width: max(100%, calc(100vh * 558 / 314));
+  width: max(100%, calc(100dvh * 558 / 314));
   height: 100%;
   overflow: hidden;
 }
@@ -106,7 +106,7 @@ input {
   position: absolute;
   inset: 50% 0 auto;
   z-index: 0;
-  aspect-ratio: 1672 / 941;
+  aspect-ratio: 558 / 314;
   margin: 0;
   overflow: hidden;
   background: var(--sage);
@@ -126,108 +126,7 @@ input {
 }
 
 .garden-bird {
-  --bird-shadow-width: 38%;
-  --bird-shadow-height: 6%;
   position: absolute;
-  isolation: isolate;
-  width: 9%;
-  transform: translate(-50%, -100%);
-}
-
-/* A stepped contact shadow stays behind the bird as its poses change. */
-.garden-bird::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: var(--bird-shadow-x);
-  top: var(--bird-shadow-y);
-  width: var(--bird-shadow-width);
-  height: var(--bird-shadow-height);
-  transform: translate(-50%, -50%);
-  background: rgb(40 60 50 / 28%);
-  clip-path: polygon(20% 0%, 80% 0%, 80% 25%, 100% 25%,
-      100% 75%, 80% 75%, 80% 100%, 20% 100%,
-      20% 75%, 0% 75%, 0% 25%, 20% 25%);
-  pointer-events: none;
-}
-
-.garden-bird img {
-  display: block;
-  width: 100%;
-  height: auto;
-  image-rendering: pixelated;
-  animation: bird-rest 11s steps(2, end) infinite;
-  transform-origin: 50% 90%;
-}
-
-.bird-merle-noir {
-  /* Contact points include transparent padding and the mirrored sprite. */
-  --bird-shadow-x: 38%;
-  --bird-shadow-y: 88%;
-  --bird-shadow-width: 42%;
-  width: 6%;
-}
-
-.bird-rouge-gorge {
-  --bird-shadow-x: 63%;
-  --bird-shadow-y: 99%;
-  --bird-shadow-width: 40%;
-  --bird-shadow-height: 4%;
-  width: 5%;
-}
-
-.bird-mesange-charbonniere {
-  --bird-shadow-x: 60%;
-  --bird-shadow-y: 87%;
-  --bird-shadow-width: 32%;
-  --bird-shadow-height: 3%;
-  width: 6%;
-}
-
-.bird-moineau-domestique {
-  --bird-shadow-x: 37%;
-  --bird-shadow-y: 95%;
-  --bird-shadow-width: 40%;
-  width: 6%;
-}
-
-.bird-pinson-des-arbres {
-  --bird-shadow-x: 57%;
-  --bird-shadow-y: 89%;
-  width: 5%;
-}
-
-.bird-merle-noir img,
-.bird-moineau-domestique img,
-.bird-merle-noir .bird-spritesheet,
-.bird-moineau-domestique .bird-spritesheet {
-  scale: -1 1;
-}
-
-.bird-moineau-domestique img {
-  animation-delay: -5s;
-}
-
-.bird-pinson-des-arbres img {
-  animation-delay: -9s;
-}
-
-@keyframes bird-rest {
-
-  0%,
-  82%,
-  100% {
-    transform: translateY(0) rotate(0);
-  }
-
-  86%,
-  90% {
-    transform: translateY(-1px) rotate(2deg);
-  }
-
-  94% {
-    transform: translateY(0) rotate(-1deg);
-  }
 }
 
 .garden-panel {
@@ -539,6 +438,17 @@ input {
   margin: 0;
 }
 
+.ambience-group+.ambience-group {
+  margin-top: 1.5rem;
+}
+
+.ambience-group-title {
+  margin: 0 0 0.75rem;
+  color: var(--stone);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 .species-list>li {
   min-width: 0;
 }
@@ -799,10 +709,6 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .garden-bird img {
-    animation: none;
-  }
-
   .garden-panel[open] {
     animation: none;
   }
