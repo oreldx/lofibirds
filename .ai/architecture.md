@@ -14,7 +14,7 @@ dans le code.
 - `src/data/` : catalogues, positions, ressources, crédits et réglages initiaux.
 - `src/types.ts` : identifiants, réglages, états et types des crédits.
 - `src/assets/` : images, sons et police importés via Vite, avec noms versionnés ; l’inlining est désactivé.
-- `public/` : favicon, icônes et manifeste aux noms fixes.
+- `public/` : favicon, icônes et manifeste aux noms fixes ; les icônes sont générées depuis `tools/favicon-source/` (voir son README).
 
 ## Session et commandes
 

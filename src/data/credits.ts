@@ -25,11 +25,15 @@ export const gardenCredit: AssetCredit = {
 
 export const faviconCredit: AssetCredit = {
   author: null,
-  source: 'Visuel fourni avec le projet ; exports RealFaviconGenerator',
+  source: 'Plume d’après le visuel fourni avec le projet',
   sourceUrl: null,
   license: 'Licence du visuel original non renseignée',
   licenseUrl: null,
-  modifications: ['Fichiers déplacés vers public/', 'Nom et couleurs du manifeste adaptés à Lofibirds'],
+  modifications: [
+    'Plume redessinée en pixel art sur une grille de 32 × 32, avec contour sombre et barbes aux tons chauds',
+    'Icônes générées à échelle entière, sans lissage',
+    'Nom et couleurs du manifeste adaptés à Lofibirds',
+  ],
 }
 
 export const spriteCredit: AssetCredit = {

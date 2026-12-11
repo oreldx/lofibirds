@@ -20,6 +20,8 @@ elle n'impose pas de bibliothèque de composants.
 - Le vert forêt identifie les actions et les réglages actifs.
 - Le pixel art reste réservé au paysage et aux oiseaux. Les textes et commandes
   conservent des formes contemporaines, lisibles et précises.
+- La plume du favicon est aussi en pixel art. Son contour sombre et ses barbes
+  claires la gardent lisible sur les onglets clairs comme sombres.
 - Les couleurs du décor peuvent être plus riches que celles de l'interface,
   avec une lumière matinale et des verts tempérés.
 
