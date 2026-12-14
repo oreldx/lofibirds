@@ -14,20 +14,26 @@ export const gardenCredit: AssetCredit = {
   license: 'Utilisation autorisée dans Lofibirds — sans licence publique',
   licenseUrl: null,
   modifications: [
-    'Animation des nuages et du feuillage par transformations des calques originaux',
+    'Animation du feuillage par transformations des calques originaux',
     'Pixelisation des frames avec une taille de pixel de 3, sans lissage, selon la méthode Canvas de Pixel Art Village',
-    '16 frames par calque, assemblées en spritesheets 4 × 4',
-    'Superposition sur un ciel fixe ; décor original conservé pendant le chargement',
+    '16 frames par calque de feuillage, assemblées en spritesheets 4 × 4',
+    'Remise sur la grille native de 558 × 314 pixels, palette commune de 48 couleurs et transparence tout ou rien',
+    'Nuages découpés dans le calque d’origine et animés par une dérive d’un pixel à la fois',
+    'Superposition sur un ciel fixe ; image fixe recomposée depuis la première pose et affichée pendant le chargement',
   ],
 }
 
 export const faviconCredit: AssetCredit = {
   author: null,
-  source: 'Visuel fourni avec le projet ; exports RealFaviconGenerator',
+  source: 'Plume d’après le visuel fourni avec le projet',
   sourceUrl: null,
   license: 'Licence du visuel original non renseignée',
   licenseUrl: null,
-  modifications: ['Fichiers déplacés vers public/', 'Nom et couleurs du manifeste adaptés à Lofibirds'],
+  modifications: [
+    'Plume redessinée en pixel art sur une grille de 32 × 32, avec contour sombre et barbes aux tons chauds',
+    'Icônes générées à échelle entière, sans lissage',
+    'Nom et couleurs du manifeste adaptés à Lofibirds',
+  ],
 }
 
 export const spriteCredit: AssetCredit = {
@@ -63,7 +69,11 @@ export const robinSpritesheetCredit: AssetCredit = {
   sourceUrl: null,
   license: 'Licence non renseignée',
   licenseUrl: null,
-  modifications: ['Affichage des 12 cases en CSS ; fichier original inchangé'],
+  modifications: [
+    'Réduction à un demi-pixel du décor par pixel de sprite, à la taille relative réelle de l’espèce',
+    'Couleurs ramenées à la palette commune du décor, élargie de 16 couleurs d’oiseaux ; transparence tout ou rien',
+    'Affichage des 12 cases en CSS ; original conservé dans tools/bird-source',
+  ],
 }
 
 export const generatedSpritesheetCredit: AssetCredit = {
@@ -72,7 +82,14 @@ export const generatedSpritesheetCredit: AssetCredit = {
   sourceUrl: null,
   license: 'Création pour Lofibirds — sans licence publique',
   licenseUrl: null,
-  modifications: ['11 poses générées à partir du sprite original', 'Réduction au plus proche voisin et assemblage en grille 4 × 3', 'Affichage des 12 cases en CSS'],
+  modifications: [
+    '11 poses générées à partir du sprite original',
+    'Réduction au plus proche voisin et assemblage en grille 4 × 3',
+    'Réduction à un demi-pixel du décor par pixel de sprite, aux tailles relatives réelles des espèces',
+    'Couleurs ramenées à la palette commune du décor, élargie de 16 couleurs d’oiseaux ; transparence tout ou rien',
+    'Reflets chauds du plumage du merle neutralisés',
+    'Affichage des 12 cases en CSS ; originaux conservés dans tools/bird-source',
+  ],
 }
 
 export const audioCredits = {

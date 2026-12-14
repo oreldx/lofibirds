@@ -20,6 +20,8 @@ elle n'impose pas de bibliothèque de composants.
 - Le vert forêt identifie les actions et les réglages actifs.
 - Le pixel art reste réservé au paysage et aux oiseaux. Les textes et commandes
   conservent des formes contemporaines, lisibles et précises.
+- La plume du favicon est aussi en pixel art. Son contour sombre et ses barbes
+  claires la gardent lisible sur les onglets clairs comme sombres.
 - Les couleurs du décor peuvent être plus riches que celles de l'interface,
   avec une lumière matinale et des verts tempérés.
 
@@ -92,8 +94,10 @@ L'écran principal sert à observer et écouter, avec une introduction courte.
   la lecture. Bouton vert forêt, texte clair, icône simple accompagnée du texte.
 - Panneau « Les sons du jardin » : onglet « Espèces » pour les cinq oiseaux,
   avec photo, nom, interrupteur et volume.
-- Onglet « Environnement » : « Vent léger », « Pluie douce », « Ruisseau »,
-  « Rivière » et « Brise et feuillage », avec les mêmes conventions de commande.
+- Onglet « Environnement » : « Dans le jardin » regroupe « Vent léger »,
+  « Pluie douce » et « Brise et feuillage », visibles dans la scène ; « Aux
+  alentours » regroupe « Ruisseau » et « Rivière », seulement entendus. Mêmes
+  conventions de commande que les espèces.
 - Curseurs fins, poignée clairement visible, valeur accessible. Une cible
   interactive d'au moins 44 × 44 px peut entourer un élément visuel plus petit.
 - Espèce désactivée : interrupteur explicite et volume indisponible ; son nom
@@ -112,6 +116,50 @@ Le jardin montre un matin de printemps européen : feuillage, fleurs, muret,
 barrière et lumière douce. Conserver une échelle de pixel cohérente entre le
 décor et les sprites, des silhouettes identifiables et une perspective commune.
 Préserver les pixels nets, sans flou ni lissage des sprites.
+
+### Règles chiffrées du décor
+
+- **Grille** : 558 × 314 pixels réels, environ 16:9. L’image fixe, le ciel et
+  chaque pose des calques ont exactement cette taille ; l’affichage les agrandit
+  sans lissage.
+- **Palette** : 48 couleurs au plus, communes à toutes les images du décor,
+  dans `tools/garden-source/palette.hex`. Chaque famille de teinte visible,
+  même rare comme les roses ou les iris, garde au moins une couleur.
+- **Transparence** : tout ou rien. Pas de bord adouci, de halo ni de fondu
+  par opacité dans les calques.
+- **Image fixe** : identique à la première pose animée, pour qu’aucun saut ne
+  soit visible au chargement ni avec la réduction des animations.
+- **Nuages** : ils dérivent lentement, d’un pixel entier du décor à la fois.
+  Le feuillage garde l’animation des calques d’origine.
+- **Vent** : la plus forte des deux ambiances de vent activées règle le rythme
+  des poses d’origine du feuillage et la vitesse des nuages. Au réglage par
+  défaut, le rythme d’origine est conservé ; sans vent, le feuillage reste sur
+  sa première pose. Pas de balancement calculé zone par zone : il a été essayé
+  et rejeté.
+- **Pluie** : des traits de pixels entiers du décor, en deux couleurs de la
+  palette, qui tombent d’un nombre entier de rangées à la fois. Leur nombre
+  suit le volume de « Pluie douce », leur inclinaison suit le vent. Elle passe
+  devant le feuillage et derrière les oiseaux ; avec la réduction des
+  animations, une image fixe de pluie reste visible.
+- **Eau** : le décor n’a ni ruisseau ni rivière ; ces ambiances restent hors
+  du cadre, sans élément ajouté au décor.
+
+### Règles chiffrées des oiseaux
+
+- **Grille** : un pixel de sprite vaut un demi-pixel du décor, pour tous les
+  oiseaux ; chaque oiseau est placé sur cette grille.
+- **Taille** : proportionnelle à l’espèce réelle, environ 1,35 pixel du décor
+  par centimètre : 19 à 20 pixels pour les petits passereaux, 30 pour le merle.
+- **Palette** : celle du décor, plus 16 couleurs d’oiseaux au plus dans
+  `tools/bird-source/palette.hex`, soit 64 couleurs pour toute la scène.
+- **Couleurs caractéristiques** : chaque espèce reste reconnaissable à ses
+  couleurs et à leur disposition (gorge orange du rouge-gorge, tête noire et
+  joue blanche de la mésange…). Valider chaque espèce sur une planche avant
+  de l’intégrer.
+- **Transparence** : tout ou rien, comme le décor.
+- **Ombre** : aucune ombre sous les oiseaux.
+
+`npm run assets:check` vérifie les règles du décor et des oiseaux.
 
 Les animations évoquent des événements naturels espacés : un frémissement de
 feuillage, un petit mouvement de tête. Éviter un saut régulier de tous les oiseaux

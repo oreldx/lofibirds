@@ -19,12 +19,14 @@ Use the Node.js version range in `package.json` and install with `npm ci`.
 Run `npm run type-check` and `npm run build` before delivering implementation changes.
 
 Vitest is configured for `src/**/*.test.ts` in Node. Use `npm test` for a single
-run or `npm run test:watch` during development. No test files currently exist;
-`npm test` exits unsuccessfully until tests are added. No coverage threshold,
-formatter, or linter is configured.
+run or `npm run test:watch` during development. Tests currently cover the pure
+scene calculations in `src/scene/`. No coverage threshold, formatter, or linter
+is configured.
 
-`npm run assets:check` is declared but unusable: `scripts/check-assets.mjs` is
-absent. Do not report it as a passing check or recommend it until restored.
+`npm run assets:check` verifies the original garden scene and its bird sprites
+against their pixel-art rules (grid size, shared palette, binary transparency),
+and the colours drawn at run time (the rain).
+Run it after changing garden or bird images.
 Browser validation of audio and accessibility remains to be performed; report
 only checks actually completed.
 

@@ -12,6 +12,9 @@ export type AmbienceId =
   | 'riviere'
   | 'vent-leger'
 
+/** What an ambience shows in the garden scene. */
+export type AmbienceEffect = 'wind' | 'rain'
+
 export interface ChannelSettings {
   enabled: boolean
   /** Gain normalisé entre 0 et 1. */

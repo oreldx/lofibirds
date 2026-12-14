@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import '../bird-poses.css'
 
-const props = defineProps<{ src: string; aspectRatio: string; animated?: boolean }>()
+const props = defineProps<{ src: string; aspectRatio: string; animated?: boolean; mirrored?: boolean }>()
 const animating = ref(false)
 let timer: ReturnType<typeof setTimeout> | undefined
 let reducedMotion: MediaQueryList | undefined
@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
 <template>
   <span
     class="bird-spritesheet"
-    :class="{ 'bird-spritesheet-animating': animating }"
+    :class="{ 'bird-spritesheet-animating': animating, 'bird-spritesheet-mirrored': mirrored }"
     :style="{ backgroundImage: `url(${src})`, aspectRatio }"
     aria-hidden="true"
     @animationend="scheduleAnimation"
@@ -57,6 +57,10 @@ onBeforeUnmount(() => {
 
 .bird-spritesheet-animating {
   animation: bird-poses 3s steps(1, end) 1;
+}
+
+.bird-spritesheet-mirrored {
+  scale: -1 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

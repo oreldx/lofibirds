@@ -9,7 +9,7 @@ l'[architecture](architecture.md) pour le fonctionnement actuel et
 - Utiliser Vue 3, TypeScript en mode strict et Vite. La production est constituée de fichiers statiques ; aucun backend, API, base de données ou serveur Node n'est nécessaire à l'exécution.
 - Écrire les composants avec Composition API et `<script setup lang="ts">`.
 - Utiliser un état réactif partagé pour le jardin. Ne pas ajouter de routeur ni Pinia pour le périmètre initial.
-- Organiser `src/` par responsabilité : `components/` pour l'interface, `audio/` pour le moteur, `composables/` pour la liaison réactive, `data/` pour le catalogue et les crédits, `storage/` pour les préférences.
+- Organiser `src/` par responsabilité : `components/` pour l'interface, `audio/` pour le moteur, `composables/` pour la liaison réactive, `scene/` pour les calculs purs de la scène, `data/` pour le catalogue et les crédits, `storage/` pour les préférences.
 - Définir des types partagés pour les identifiants d'espèces, les réglages et les états de chargement. Éviter `any` et les abstractions sans besoin concret.
 - Garder le moteur audio indépendant de Vue et du DOM. Les composants passent par la liaison applicative pour transmettre les commandes ; ils ne créent pas leurs propres moteurs audio.
 
